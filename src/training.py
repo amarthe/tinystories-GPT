@@ -6,7 +6,6 @@ from utils import cosine_schedule, get_batch, cross_entropy, save_checkpoint, so
 from optimizer import AdamW
 import torch
 from tqdm.auto import tqdm
-from tokenizer import Tokenizer
 from dataclasses import dataclass
 import json
 import logging
@@ -16,9 +15,6 @@ from typing import Optional
 import wandb
 
 #TODO: resume from checkpoint
-#TODO: improve decoding
-#TODO: add perplexity
-
 
 @dataclass
 class TrainingArgs:
@@ -46,7 +42,7 @@ class TrainingArgs:
     gradient_clip: float | None = None
 
     # Training Parameters
-    total_tokens: int = 655360000
+    total_tokens: int = 327680000
     batch_size: int = 128
 
     # Eval Parameters
