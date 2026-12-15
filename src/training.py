@@ -19,8 +19,8 @@ import wandb
 @dataclass
 class TrainingArgs:
     # Data parameters
-    train_dataset: str = "/content/drive/MyDrive/TinyStoriesV2-GPT4-train.tks"
-    eval_dataset: str = "/content/drive/MyDrive/TinyStoriesV2-GPT4-eval.tks"
+    train_dataset: str = "data/TinyStoriesV2-GPT4-train.tks"
+    eval_dataset: str = "data/TinyStoriesV2-GPT4-eval.tks"
 
     # Model parameters
     d_model: int = 512
