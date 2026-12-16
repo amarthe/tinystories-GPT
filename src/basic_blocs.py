@@ -4,7 +4,7 @@ from einops import rearrange, einsum, reduce
 import math
 from typing import Optional, Callable, Iterable
 import numpy.typing as npt
-from utils import scaled_dot_product_attention
+from src.utils import scaled_dot_product_attention
 
 class Linear(nn.Module):
     

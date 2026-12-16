@@ -6,6 +6,7 @@ from collections import Counter
 from functools import partial
 from tqdm import tqdm
 import pickle
+from src.tokenizer import Tokenizer
 
 def find_chunk_boundaries(
     file: BinaryIO,

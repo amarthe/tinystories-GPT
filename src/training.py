@@ -1,9 +1,9 @@
-from parsing import parse_args
+from src.parsing import parse_args
 import argparse
 import numpy as np
-from basic_blocs import Transformer
-from utils import cosine_schedule, get_batch, cross_entropy, save_checkpoint, softmax, gradient_clipping
-from optimizer import AdamW
+from src.basic_blocs import Transformer
+from src.utils import cosine_schedule, get_batch, cross_entropy, save_checkpoint, softmax, gradient_clipping
+from src.optimizer import AdamW
 import torch
 from tqdm.auto import tqdm
 from dataclasses import dataclass
@@ -20,7 +20,7 @@ import wandb
 class TrainingArgs:
     # Data parameters
     train_dataset: str = "data/TinyStoriesV2-GPT4-train.tks"
-    eval_dataset: str = "data/TinyStoriesV2-GPT4-eval.tks"
+    eval_dataset: str = "data/TinyStoriesV2-GPT4-valid.tks"
 
     # Model parameters
     d_model: int = 512

@@ -1,7 +1,7 @@
-from basic_blocs import Transformer
-from utils import softmax
+from src.basic_blocs import Transformer
+from src.utils import softmax
 import torch
-from tokenizer import Tokenizer
+from src.tokenizer import Tokenizer
 
 #TODO: add the top-p-sampling
 
