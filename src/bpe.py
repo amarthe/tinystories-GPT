@@ -209,10 +209,10 @@ def train_bpe(input_path: str, vocab_size: int, special_tokens: list[str], num_p
 
     return vocab, merges
 
-def save_bpe(vocab_name: str, merges_name:str, vocab: dict[int, bytes], merges: list[tuple[bytes, bytes]]):
-    with open(vocab_name, "wb") as f:
+def save_bpe(vocab_filepath: str, merges_filepath: str, vocab: dict[int, bytes], merges: list[tuple[bytes, bytes]]):
+    with open(vocab_filepath, "wb") as f:
         pickle.dump(vocab, f)
-    with open(merges_name, "wb") as f:
+    with open(merges_filepath, "wb") as f:
         pickle.dump(merges, f)
 
     return None
