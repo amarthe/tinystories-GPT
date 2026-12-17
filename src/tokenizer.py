@@ -2,6 +2,8 @@ import pickle
 import regex as re
 from typing import Iterable, Iterator
 import numpy as np
+from src.bpe import find_chunk_boundaries
+from tqdm import tqdm
 
 class Tokenizer():
 
@@ -43,6 +45,20 @@ class Tokenizer():
     def encode_iterable(self, iterable: Iterable[str]) -> Iterator[int]:
         for chunk in iterable:
             yield from self.encode(chunk)
+
+    def encode_file(self, input_filepath: str, output_filepath: str, n_subdivisions: int):
+        tokens = []
+        with open(input_filepath, "rb") as f:
+            boundaries = find_chunk_boundaries(f, n_subdivisions, b"<|endoftext|>")  #TODO: change the subdivisor to something generic
+
+            for start, end in tqdm(zip(boundaries[:-1], boundaries[1:]), total=len(boundaries)-1):
+                f.seek(start)
+                chunk = f.read(end - start).decode("utf-8", errors="ignore")
+                tokens += self.encode(chunk)
+
+            nb_tokens = len(tokens)
+            fp = np.memmap(output_filepath, dtype=np.int16, mode='w+', shape=(nb_tokens,))
+            fp[:] = tokens[:]
 
     def decode(self, ids: list[int]) -> str:
         byte_text = bytes()
