@@ -59,9 +59,12 @@ trainer.train()
 ```
 All the relevant parameters are in TrainingArgs, one can change them as they please. The default one are made it so that it works out of the box and gives a model with relatively good performances.
 
-### decoding
+### decoding
 
-
+```python
+prompt = "Lily was sad"
+print(complete_prompt(model, tokenizer, prompt, temperature=0.01, top_p_sampling=0.9))
+```
 
 # Credits
 
