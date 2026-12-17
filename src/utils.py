@@ -78,3 +78,8 @@ def load_checkpoint(src, model, optimizer):
     model.load_state_dict(states["model"])
     optimizer.load_state_dict(states["optimizer"])
     return states["iteration"]
+
+def load_model(src, model):
+    states = torch.load(src)
+    model.load_state_dict(states["model"])
+    return model
