@@ -1,7 +1,8 @@
 # TinyStories GPT
 
 Repositery implementing a LM from scratch on the TinyStories dataset. May also work for any other dataset. 
-Current performances: ........
+
+Evaluation cross-entropy loss of current parameters: 1.30
 
 # How to use
 
@@ -10,6 +11,7 @@ The notebook `run.ipynb` gives an example on how to use it.
 ### downloading datasets
 
 ```sh
+mkdir data tokenizer
 cd data
 wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-train.txt
 wget https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt
@@ -19,6 +21,7 @@ cd ..
 ### Tokenizing
 
 Training a Tokenizer can be done the following:
+
 ```python
 from src.bpe import train_bpe, save_bpe
 from src.tokenizer import Tokenizer

@@ -15,7 +15,7 @@ def decode(model: Transformer, prompt: list[int], end_token:int = 0, n_max_token
         with torch.no_grad():
           logits = model(input)
         probabilities = softmax(logits[-1], -1, temperature)
-        new_token = torch.distributions.multinomial.Multinomial(1, probabilities).sample().argmax().item()
+        new_token = int(torch.distributions.multinomial.Multinomial(1, probabilities).sample().argmax().item())
 
         prompt.append(new_token)
         nb_token += 1
