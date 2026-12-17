@@ -12,11 +12,7 @@ class Tokenizer():
         self.merges = merges
         self.cache = {} if cache else None
 
-        #Add special tokens in the vocabulary
         assert(isinstance(special_tokens, list) or (special_tokens is None))
-        if special_tokens:
-            for special_token in special_tokens:
-                vocab[len(vocab)] = special_token.encode("utf-8")
         self.special_tokens = special_tokens
 
         #Ranks merges (used for tokenization efficiency)
