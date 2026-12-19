@@ -1,8 +1,8 @@
 from src.parsing import parse_args
 import argparse
 import numpy as np
-from src.basic_blocs import Transformer
-from src.utils import cosine_schedule, get_batch, cross_entropy, save_checkpoint, softmax, gradient_clipping
+from src.architecture_blocs import Transformer
+from src.utils import cosine_schedule, get_batch, cross_entropy, save_checkpoint, gradient_clipping, load_checkpoint
 from src.optimizer import AdamW
 import torch
 from tqdm.auto import tqdm
@@ -48,6 +48,9 @@ class TrainingArgs:
     # Eval Parameters
     eval_interval: int = 100
     eval_steps: int = 20
+
+    # Load from checkpoint
+    from_checkpoint:  Optional[str] = None
 
     # Logging and saving parameters
     checkpoint_interval: int = 10000
@@ -112,6 +115,8 @@ class Trainer:
                         betas=(args.beta1, args.beta2),
                         weight_decay=args.weight_decay,
                         eps=1e-8)
+
+        self.start_step = load_checkpoint(args.from_checkpoint, self.model, self.optimizer) if args.from_checkpoint is not None else 0
 
         self.train_losses = []
         self.eval_losses = []
@@ -184,9 +189,9 @@ class Trainer:
 
         # Wandb
         if self.use_wandb:
-          run = wandb.init(project=self.wandb_project, name=self.wandb_run_name, config=self.wandb_config)
+          run = wandb.init(project=self.wandb_project, name=self.wandb_run_name, config=self.wandb_config) #TODO : modify for the resume from checkpoint?
 
-        progress_bar = tqdm(range(number_passes))
+        progress_bar = tqdm(range(self.start_step, number_passes))
         for i in progress_bar:
 
             # Update lr according to the scheduler

@@ -6,7 +6,6 @@ from collections import Counter
 from functools import partial
 from tqdm import tqdm
 import pickle
-from src.tokenizer import Tokenizer
 
 def find_chunk_boundaries(
     file: BinaryIO,
@@ -217,12 +216,3 @@ def save_bpe(vocab_filepath: str, merges_filepath: str, vocab: dict[int, bytes],
         pickle.dump(merges, f)
 
     return None
-
-if __name__ == "__main__":
-
-    num_processes=8
-    tiny_story_path = "data/TinyStoriesV2-GPT4-valid.txt"
-    vocab_size = 1000
-    special_tokens = ["<|endoftext|>"]
-
-    vocab, merges = train_bpe(tiny_story_path, vocab_size, special_tokens, num_processes)

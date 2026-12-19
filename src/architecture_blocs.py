@@ -1,9 +1,7 @@
 import torch
 import torch.nn as nn
-from einops import rearrange, einsum, reduce
+from einops import rearrange, einsum
 import math
-from typing import Optional, Callable, Iterable
-import numpy.typing as npt
 from src.utils import scaled_dot_product_attention
 
 class Linear(nn.Module):
