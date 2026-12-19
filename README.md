@@ -8,7 +8,7 @@ Evaluation cross-entropy loss of current parameters: 1.30
 
 The notebook `run.ipynb` gives an example on how to use it. 
 
-### downloading datasets
+### Downloading datasets
 
 ```sh
 mkdir data tokenizer
@@ -62,7 +62,7 @@ trainer.train()
 ```
 All the relevant parameters are in TrainingArgs, one can change them as they please. The default one are made it so that it works out of the box and gives a model with relatively good performances.
 
-### decoding
+### Decoding
 
 ```python
 prompt = "Lily was sad"

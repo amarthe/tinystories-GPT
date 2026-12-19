@@ -20,7 +20,7 @@ import wandb
 class TrainingArgs:
     # Data parameters
     train_dataset: str = "data/TinyStoriesV2-GPT4-train.tks"
-    eval_dataset: str = "data/TinyStoriesV2-GPT4-eval.tks"
+    eval_dataset: str = "data/TinyStoriesV2-GPT4-valid.tks"
 
     # Model parameters
     d_model: int = 512
