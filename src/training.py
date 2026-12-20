@@ -14,8 +14,6 @@ import pathlib
 from typing import Optional
 import wandb
 
-#TODO: resume from checkpoint
-
 @dataclass
 class TrainingArgs:
     # Data parameters
@@ -191,7 +189,7 @@ class Trainer:
         if self.use_wandb:
           run = wandb.init(project=self.wandb_project, name=self.wandb_run_name, config=self.wandb_config) #TODO : modify for the resume from checkpoint?
 
-        progress_bar = tqdm(range(self.start_step, number_passes))
+        progress_bar = tqdm(range(number_passes), initial=self.start_step)
         for i in progress_bar:
 
             # Update lr according to the scheduler
